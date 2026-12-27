@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <title>Cheema Y — The Collection</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11110f;
+      --panel: #1b1b18;
+      --panel-soft: #22221e;
+      --text: #f5f2e9;
+      --muted: #9a998f;
+      --accent: #d3fb55;
+      --line: rgba(255, 255, 255, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(211, 251, 85, .09), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .app {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 38px 28px 150px;
+    }
+
+    .topbar, .brand, .hero, .section-heading, .track, .player, .player-main,
+    .player-actions, .player-progress, .track-title, .track-meta, .hero-stats {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar { justify-content: space-between; margin-bottom: 56px; }
+    .brand { gap: 11px; color: var(--text); font-weight: 750; letter-spacing: .03em; }
+    .instagram-card {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(27, 27, 24, .8);
+    }
+    .instagram-qr { display: block; width: 76px; height: 76px; border-radius: 9px; }
+    .follow-link {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .follow-link:hover { color: #e2ff83; text-decoration: underline; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #14150d;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .local-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .local-badge::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    .hero {
+      min-height: 272px;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 50px;
+      padding: 44px 48px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 26px;
+      background: linear-gradient(115deg, #292a20 0%, #20211a 55%, #1a1b17 100%);
+    }
+    .hero::after {
+      position: absolute;
+      right: 7%;
+      bottom: -180px;
+      width: 370px;
+      height: 370px;
+      border: 1px solid rgba(211, 251, 85, .17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(211, 251, 85, .025), 0 0 0 58px rgba(211, 251, 85, .025);
+      content: "";
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(42px, 7vw, 72px); letter-spacing: -.065em; line-height: .98; }
+    .hero-copy > p:last-child { margin: 18px 0 0; color: #b7b7aa; font-size: 15px; }
+    .hero-stats { gap: 23px; position: relative; z-index: 1; color: #c9c9bd; font-size: 12px; }
+    .hero-stats strong { display: block; color: var(--text); font-size: 21px; letter-spacing: -.04em; }
+    .hero-play {
+      display: grid;
+      width: 60px;
+      height: 60px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #17180f;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .hero-play:hover { transform: scale(1.06); background: #e2ff83; }
+    .hero-play svg { width: 23px; height: 23px; }
+
+    .youtube-section { margin-bottom: 48px; }
+    .youtube-status { color: var(--muted); font-size: 12px; }
+    .youtube-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; }
+    .youtube-list { display: grid; align-content: start; gap: 9px; }
+    .youtube-track {
+      display: flex;
+      width: 100%;
+      min-height: 62px;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+    .youtube-track:hover, .youtube-track[aria-pressed="true"] {
+      border-color: rgba(211, 251, 85, .4);
+      background: var(--panel-soft);
+    }
+    .youtube-track svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--accent); }
+    .youtube-track-title { min-width: 0; overflow: hidden; font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .youtube-track-date { margin-left: auto; flex: 0 0 auto; color: var(--muted); font-size: 11px; }
+    .youtube-player {
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #080808;
+    }
+    .youtube-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .youtube-note { margin: 11px 0 0; color: var(--muted); font-size: 11px; }
+
+    .section-heading { justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -.04em; }
+    .song-count { margin-left: 9px; color: var(--muted); font-size: 13px; font-weight: 500; }
+    .search {
+      width: min(245px, 48vw);
+      height: 40px;
+      padding: 0 13px 0 38px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #1a1a17;
+      color: var(--text);
+    }
+    .search:focus { border-color: rgba(211, 251, 85, .55); }
+    .search-wrap { position: relative; }
+    .search-icon { position: absolute; top: 11px; left: 13px; color: var(--muted); pointer-events: none; }
+
+    .track-list { border-top: 1px solid var(--line); }
+    .track {
+      min-height: 69px;
+      gap: 16px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      border-radius: 10px;
+      transition: background .16s ease;
+    }
+    .track:hover, .track.is-playing { background: rgba(255, 255, 255, .045); }
+    .track-number { width: 24px; color: #74746c; text-align: center; font-size: 12px; }
+    .track-art {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 11px;
+      background: linear-gradient(145deg, #35372a, #20211c);
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .track-info { min-width: 0; flex: 1; }
+    .track-title { min-width: 0; gap: 9px; font-size: 14px; font-weight: 650; }
+    .track-title span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .track-subtitle { margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .track-action {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: transparent;
+      color: #c9c9bd;
+      cursor: pointer;
+    }
+    .track-action:hover, .track.is-playing .track-action {
+      border-color: rgba(211, 251, 85, .22);
+      background: rgba(211, 251, 85, .1);
+      color: var(--accent);
+    }
+    .track-action svg { width: 17px; height: 17px; }
+    .playing-label { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .empty-state { padding: 36px 12px; color: var(--muted); text-align: center; }
+
+    .player {
+      position: fixed;
+      z-index: 5;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      min-height: 92px;
+      justify-content: center;
+      border-top: 1px solid rgba(255,255,255,.1);
+      background: rgba(22, 22, 19, .94);
+      backdrop-filter: blur(18px);
+    }
+    .player-inner { width: min(1120px, 100%); padding: 15px 28px; }
+    .player-main { gap: 18px; }
+    .now-playing { min-width: 0; width: 31%; }
+    .now-playing .track-art { width: 48px; height: 48px; }
+    .now-playing-text { min-width: 0; }
+    .now-playing-title { overflow: hidden; font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .now-playing-caption { color: var(--muted); font-size: 11px; }
+    .player-actions { justify-content: center; gap: 14px; }
+    .control {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #d1d1c8;
+      cursor: pointer;
+    }
+    .control:hover { color: var(--accent); }
+    .control svg { width: 18px; height: 18px; }
+    .control.primary { width: 43px; height: 43px; background: var(--accent); color: #17180f; }
+    .control.primary:hover { background: #e2ff83; color: #17180f; }
+    .player-progress { flex: 1; gap: 10px; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+    .seek { width: 100%; height: 4px; }
+    .volume { width: 90px; height: 4px; }
+    .player-volume { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+    .player-volume svg { width: 17px; height: 17px; }
+    .notice { margin: 12px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+
+    @media (max-width: 680px) {
+      .app { padding: 25px 17px 150px; }
+      .topbar { margin-bottom: 32px; }
+      .hero { min-height: 235px; gap: 14px; margin-bottom: 36px; padding: 30px 24px; }
+      .hero-stats { display: none; }
+      .hero::after { right: -25%; }
+      .youtube-layout { grid-template-columns: 1fr; }
+      .youtube-section { margin-bottom: 38px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .search-wrap, .search { width: 100%; }
+      .track { gap: 11px; padding-right: 5px; padding-left: 4px; }
+      .track-number { width: 18px; }
+      .track-art { width: 39px; height: 39px; }
+      .player-inner { padding: 11px 15px 13px; }
+      .player-main { flex-wrap: wrap; gap: 9px 13px; }
+      .now-playing { width: calc(100% - 150px); }
+      .now-playing .track-art { width: 40px; height: 40px; }
+      .player-actions { margin-left: auto; gap: 7px; }
+      .player-actions .skip { display: none; }
+      .player-progress { order: 3; width: 100%; flex: 0 0 100%; gap: 8px; }
+      .player-volume { display: none; }
+      .notice { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">CY</span><span>CHEEMA Y</span></div>
+      <div class="instagram-card">
+        <img class="instagram-qr" src="./instagram-qr.png" alt="Instagram QR code for officialrandhawa_0002">
+        <a class="follow-link" href="https://www.instagram.com/officialrandhawa_0002/" target="_blank" rel="noopener noreferrer">Follow us</a>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Cheema Y music collection">
+      <div class="hero-copy">
+        <p class="eyebrow">The collection</p>
+        <h1>Cheema Y</h1>
+        <p>Every track, all in one place. Press play and enjoy.</p>
+      </div>
+      <div class="hero-stats"><div><strong id="total-count">48</strong>tracks</div></div>
+      <button class="hero-play" id="play-all" type="button" aria-label="Play all songs"></button>
+    </section>
+
+    <section class="youtube-section" aria-labelledby="youtube-heading">
+      <div class="section-heading">
+        <h2 id="youtube-heading">Latest from Cheema Y</h2>
+        <span class="youtube-status" id="youtube-status">Official channel · checked daily</span>
+      </div>
+      <div class="youtube-layout">
+        <div class="youtube-list" id="youtube-list">
+          <div class="empty-state">Latest official uploads will appear here.</div>
+        </div>
+        <div class="youtube-player" id="youtube-player" hidden></div>
+      </div>
+      <p class="youtube-note">New uploads are checked daily. Videos play here using YouTube's official player.</p>
+    </section>
+
+    <section aria-labelledby="songs-heading">
+      <div class="section-heading">
+        <h2 id="songs-heading">All songs <span class="song-count" id="visible-count">48 tracks</span></h2>
+        <label class="search-wrap">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input class="search" id="search" type="search" placeholder="Find a song..." autocomplete="off" aria-label="Find a song">
+        </label>
+      </div>
+      <div class="track-list" id="track-list"></div>
+      <p class="notice">Songs play from the MP3 files in this folder — no external music sites.</p>
+    </section>
+  </main>
+
+  <aside class="player" aria-label="Music player">
+    <div class="player-inner">
+      <div class="player-main">
+        <div class="now-playing">
+          <div class="track-art" id="player-art">♪</div>
+          <div class="now-playing-text">
+            <div class="now-playing-title" id="player-title">Choose a song</div>
+            <div class="now-playing-caption" id="player-caption">Cheema Y collection</div>
+          </div>
+        </div>
+        <div class="player-actions">
+          <button class="control skip" id="previous" type="button" aria-label="Previous song"></button>
+          <button class="control primary" id="toggle-play" type="button" aria-label="Play"></button>
+          <button class="control skip" id="next" type="button" aria-label="Next song"></button>
+        </div>
+        <div class="player-progress">
+          <span id="current-time">0:00</span>
+          <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek through song">
+          <span id="duration">0:00</span>
+        </div>
+        <label class="player-volume" aria-label="Volume">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18 5a9 9 0 0 1 0 14"></path></svg>
+          <input class="volume" id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script>
+    const songs = [
+      "23.mp3", "Alarm.mp3", "Avoid.mp3", "Away.mp3", "Baba Marley.mp3",
+      "Brownie.mp3", "Brush Off.mp3", "Bucks N Fame.mp3", "CEO.mp3",
+      "Cartel.mp3", "Cloud 9.mp3", "Customs.mp3", "DXB.mp3", "Excuse Me.mp3",
+      "Farzi.mp3", "G-Star.mp3", "Ghost.mp3", "Gift.mp3", "Gun Culture.mp3",
+      "Haji Mastan.mp3", "Haske.mp3", "Indeed.mp3", "Jackpot.mp3",
+      "Komagata Maru.mp3", "LOA.mp3", "Life For Hip-Hop.mp3",
+      "Life Is Short.mp3", "Louie V.mp3", "Love Salary.mp3", "Luxury.mp3",
+      "Mascara.mp3", "Mogambo.mp3", "Money 2X.mp3", "Necklace.mp3",
+      "Perfume.mp3", "Police.mp3", "Pull Up.mp3", "Ranjhea.mp3", "Rebel.mp3",
+      "Shady.mp3", "Snap (feat. Gurlez Akhtar).mp3", "Supari.mp3",
+      "Takde Gharde.mp3", "The Beast.mp3", "Tutor.mp3", "Vancouver.mp3",
+      "Wealth.mp3", "Young G.O.A.T.mp3"
+    ];
+
+    const icons = {
+      play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.7l-10 6.2c-.7.4-1.6-.1-1.6-.9V5.8Z"></path></svg>',
+      pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5A1.5 1.5 0 0 1 8.5 4h1A1.5 1.5 0 0 1 11 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-1A1.5 1.5 0 0 1 7 18.5v-13Zm6 0A1.5 1.5 0 0 1 14.5 4h1A1.5 1.5 0 0 1 17 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-13Z"></path></svg>',
+      previous: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM19 6.2v11.6c0 .8-.9 1.3-1.6.9l-8.7-5.8a1.1 1.1 0 0 1 0-1.8l8.7-5.8c.7-.4 1.6.1 1.6.9Z"></path></svg>',
+      next: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM5 6.2v11.6c0 .8.9 1.3 1.6.9l8.7-5.8a1.1 1.1 0 0 0 0-1.8L6.6 5.3C5.9 4.9 5 5.4 5 6.2Z"></path></svg>'
+    };
+
+    const audio = document.querySelector("#audio");
+    const list = document.querySelector("#track-list");
+    const search = document.querySelector("#search");
+    const playButton = document.querySelector("#toggle-play");
+    const seek = document.querySelector("#seek");
+    const youtubeList = document.querySelector("#youtube-list");
+    const youtubePlayer = document.querySelector("#youtube-player");
+    let activeIndex = -1;
+
+    document.querySelector("#previous").innerHTML = icons.previous;
+    document.querySelector("#next").innerHTML = icons.next;
+
+    function titleOf(file) {
+      return file.replace(/\.mp3$/i, "");
+    }
+
+    function renderSongs(query = "") {
+      const filtered = songs.map((file, index) => ({ file, index }))
+        .filter(({ file }) => titleOf(file).toLowerCase().includes(query.trim().toLowerCase()));
+      document.querySelector("#visible-count").textContent = `${filtered.length} ${filtered.length === 1 ? "track" : "tracks"}`;
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty-state">No songs match your search.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(({ file, index }) => {
+        const title = titleOf(file);
+        const isPlaying = index === activeIndex && !audio.paused;
+        const isActive = index === activeIndex;
+        return `<div class="track${isActive ? " is-playing" : ""}">
+          <span class="track-number">${String(index + 1).padStart(2, "0")}</span>
+          <span class="track-art" aria-hidden="true">♪</span>
+          <div class="track-info">
+            <div class="track-title"><span>${escapeHtml(title)}</span>${isPlaying ? '<span class="playing-label">PLAYING</span>' : ""}</div>
+            <div class="track-subtitle">Cheema Y</div>
+          </div>
+          <button class="track-action" type="button" data-index="${index}" aria-label="${isPlaying ? "Pause" : "Play"} ${escapeHtml(title)}">${isPlaying ? icons.pause : icons.play}</button>
+        </div>`;
+      }).join("");
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function setPlayButton(playing) {
+      playButton.innerHTML = playing ? icons.pause : icons.play;
+      playButton.setAttribute("aria-label", playing ? "Pause" : "Play");
+      document.querySelector("#play-all").innerHTML = playing ? icons.pause : icons.play;
+      document.querySelector("#play-all").setAttribute("aria-label", playing ? "Pause song" : "Play all songs");
+    }
+
+    async function playSong(index) {
+      if (index < 0 || index >= songs.length) return;
+      if (activeIndex !== index) {
+        activeIndex = index;
+        audio.src = `./${encodeURIComponent(songs[index])}`;
+        document.querySelector("#player-title").textContent = titleOf(songs[index]);
+        document.querySelector("#player-caption").textContent = "Cheema Y";
+        document.querySelector("#player-art").textContent = "♪";
+        audio.currentTime = 0;
+      }
+      try {
+        await audio.play();
+      } catch (error) {
+        setPlayButton(false);
+        renderSongs(search.value);
+        document.querySelector("#player-caption").textContent = "Could not play this file";
+        console.error("Unable to play local song:", error);
+        return;
+      }
+      setPlayButton(true);
+      renderSongs(search.value);
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return "0:00";
+      const minutes = Math.floor(seconds / 60);
+      return `${minutes}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+    }
+
+    function renderYoutubeVideos(videos) {
+      youtubeList.replaceChildren();
+      if (!videos.length) {
+        youtubeList.textContent = "No uploads found in the official channel feed yet.";
+        return;
+      }
+
+      for (const video of videos) {
+        if (!/^[A-Za-z0-9_-]{11}$/.test(video.videoId) || typeof video.title !== "string") {
+          throw new Error("The YouTube feed contains an invalid video entry.");
+        }
+        const button = document.createElement("button");
+        button.className = "youtube-track";
+        button.type = "button";
+        button.dataset.videoId = video.videoId;
+        button.dataset.videoTitle = video.title;
+        button.setAttribute("aria-pressed", "false");
+
+        const icon = document.createElement("span");
+        icon.innerHTML = icons.play;
+        button.append(icon);
+        const title = document.createElement("span");
+        title.className = "youtube-track-title";
+        title.textContent = video.title;
+        button.append(title);
+        if (video.published) {
+          const date = document.createElement("span");
+          date.className = "youtube-track-date";
+          date.textContent = new Date(video.published).toLocaleDateString();
+          button.append(date);
+        }
+        youtubeList.append(button);
+      }
+    }
+
+    async function loadYoutubeVideos() {
+      if (location.protocol === "file:") {
+        document.querySelector("#youtube-status").textContent = "Daily updates are available on the published website";
+        return;
+      }
+      const response = await fetch("./youtube-releases.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Could not load YouTube updates (${response.status}).`);
+      const data = await response.json();
+      if (!Array.isArray(data.videos)) throw new Error("YouTube update data is invalid.");
+      renderYoutubeVideos(data.videos);
+      const updated = data.updatedAt ? new Date(data.updatedAt) : null;
+      if (updated && Number.isFinite(updated.getTime())) {
+        document.querySelector("#youtube-status").textContent = `Official channel · updated ${updated.toLocaleDateString()}`;
+      }
+    }
+
+    youtubeList.addEventListener("click", event => {
+      const button = event.target.closest("[data-video-id]");
+      if (!button) return;
+      const videoId = button.dataset.videoId;
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+      frame.title = `Play ${button.dataset.videoTitle}`;
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      youtubePlayer.replaceChildren(frame);
+      youtubePlayer.hidden = false;
+      youtubeList.querySelectorAll("[data-video-id]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    });
+
+    list.addEventListener("click", event => {
+      const button = event.target.closest("[data-index]");
+      if (!button) return;
+      const index = Number(button.dataset.index);
+      if (index === activeIndex && !audio.paused) {
+        audio.pause();
+      } else {
+        playSong(index);
+      }
+    });
+
+    search.addEventListener("input", () => renderSongs(search.value));
+    playButton.addEventListener("click", () => {
+      if (activeIndex < 0) playSong(0);
+      else if (audio.paused) playSong(activeIndex);
+      else audio.pause();
+    });
+    document.querySelector("#play-all").addEventListener("click", () => {
+      if (activeIndex >= 0 && !audio.paused) audio.pause();
+      else playSong(activeIndex < 0 ? 0 : activeIndex);
+    });
+    document.querySelector("#previous").addEventListener("click", () => {
+      playSong((activeIndex <= 0 ? songs.length : activeIndex) - 1);
+    });
+    document.querySelector("#next").addEventListener("click", () => {
+      playSong((activeIndex + 1) % songs.length);
+    });
+    document.querySelector("#volume").addEventListener("input", event => {
+      audio.volume = Number(event.target.value);
+    });
+    seek.addEventListener("input", () => {
+      if (Number.isFinite(audio.duration)) audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+    });
+    audio.addEventListener("timeupdate", () => {
+      document.querySelector("#current-time").textContent = formatTime(audio.currentTime);
+      if (!seek.matches(":active") && Number.isFinite(audio.duration)) {
+        seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+      }
+    });
+    audio.addEventListener("loadedmetadata", () => {
+      document.querySelector("#duration").textContent = formatTime(audio.duration);
+    });
+    audio.addEventListener("play", () => {
+      setPlayButton(true);
+      renderSongs(search.value);
+    });
+    audio.addEventListener("pause", () => {
+      setPlayButton(false);
+      renderSongs(search.value);
+    });
+    audio.addEventListener("ended", () => {
+      if (activeIndex < songs.length - 1) playSong(activeIndex + 1);
+      else {
+        activeIndex = -1;
+        document.querySelector("#player-title").textContent = "Choose a song";
+        document.querySelector("#player-caption").textContent = "Cheema Y collection";
+        setPlayButton(false);
+        renderSongs(search.value);
+      }
+    });
+    audio.addEventListener("error", () => {
+      if (audio.error) {
+        document.querySelector("#player-caption").textContent = "Song file could not be loaded";
+      }
+    });
+
+    document.querySelector("#total-count").textContent = songs.length;
+    audio.volume = 0.8;
+    renderSongs();
+    setPlayButton(false);
+    loadYoutubeVideos().catch(error => {
+      document.querySelector("#youtube-status").textContent = "Could not load official YouTube updates";
+      console.error("Unable to load new Cheema Y videos:", error);
+    });
+  </script>
+</body>
+</html>
